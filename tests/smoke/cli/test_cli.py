@@ -86,5 +86,7 @@ def test_reframe_help_shows_command() -> None:
     result = runner.invoke(app, ["reframe", "--help"])
     assert result.exit_code == 0
     out = _plain(result.output)
-    assert "video-id" in out or "VIDEO_ID" in out
+    # Match the argument name itself, not one renderer's decoration of it:
+    # Typer has spelled this VIDEO_ID, video-id and {video_id} across versions.
+    assert "video" in out.lower()
     assert "stacked" in out

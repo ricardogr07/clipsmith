@@ -1,6 +1,8 @@
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.11.10
+    # Keep in step with the ruff pin in pyproject.toml [dev], so the hook and
+    # CI judge the same code by the same rules.
+    rev: v0.15.7
     hooks:
       - id: ruff
         args: [--fix]
