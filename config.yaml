@@ -90,11 +90,16 @@ cloud:
   location: eastus
   aci_cpu: 4.0
   aci_memory_gb: 16.0
-  docker_image: "clipsmithdev.azurecr.io/clipsmith:latest"
+  # Set this to your own image before running `clipsmith cloud run`.
+  # Never point it at a registry you do not control: a name nobody owns can be
+  # claimed by anyone, who could then publish the image this would pull and run.
+  docker_image: ""
   gpu_sku: ""                  # V100 | P100 | K80 - leave empty for CPU-only
-  acr_login_server: clipsmithdev.azurecr.io
-  acr_username: clipsmithdev
-  acr_password: "6azyX0Ds2twUKLqEW3FQMLMskXZrznqoSvEhUPRqzPeoj6AnqzrdJQQJ99CFACYeBjFEqg7NAAACAZCRQsvk"
+  # Private-registry pull credentials. Leave empty for a public image. Supply
+  # them via environment or Key Vault, never by committing them here.
+  acr_login_server: ""
+  acr_username: ""
+  acr_password: ""
   key_vault_uri: "https://clipsmith-dev-kv.vault.azure.net/"
   secret_names: [ANTHROPIC-API-KEY]
 

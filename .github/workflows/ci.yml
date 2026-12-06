@@ -45,7 +45,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install --upgrade pip
+      # setuptools too: the runner image ships an old one, and pip-audit scans
+      # it like any other installed package. Upgrading pip alone leaves it stale.
+      - run: pip install --upgrade pip setuptools
       - run: pip install -e ".[dev]"
       - run: bandit -r src/ -ll -x tests/
       # PYSEC-2026-89: markdown 3.10.2 — transitive dep via mkdocs (dev only, no fix available yet)

@@ -39,19 +39,23 @@ Repository = "https://github.com/ricardogr07/clipsmith"
 Documentation = "https://ricardogr07.github.io/clipsmith"
 
 [project.optional-dependencies]
+# Linters and type checkers are capped to a minor range. An open upper bound
+# means CI installs whatever released this morning, so a new default rule or a
+# changed help-text renderer turns the build red with no code change. Raise
+# these deliberately, with the fixes in the same commit.
 dev = [
-    "pytest>=9.0.3",
-    "pytest-asyncio>=0.23",
-    "ruff>=0.5",
-    "mypy>=1.10",
+    "pytest>=9.0.3,<10",
+    "pytest-asyncio>=0.23,<2",
+    "ruff>=0.15.7,<0.16",
+    "mypy>=1.20,<2",
     "types-PyYAML>=6.0",
-    "pre-commit>=3.7",
-    "bandit>=1.7",
-    "pip-audit>=2.7",
-    "mkdocs>=1.6",
-    "mkdocs-material>=9.5",
-    "alembic>=1.13",
-    "psycopg2-binary>=2.9",
+    "pre-commit>=3.7,<5",
+    "bandit>=1.7,<2",
+    "pip-audit>=2.7,<3",
+    "mkdocs>=1.6,<2",
+    "mkdocs-material>=9.5,<10",
+    "alembic>=1.13,<2",
+    "psycopg2-binary>=2.9,<3",
 ]
 server = [
     "fastapi>=0.111",
